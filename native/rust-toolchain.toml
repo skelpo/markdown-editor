@@ -1,0 +1,4 @@
+# perry-ffi uses nightly-only features; match Perry's pin.
+[toolchain]
+channel = "nightly-2026-10-04"
+targets = ["aarch64-apple-ios", "aarch64-apple-ios-sim", "aarch64-apple-darwin", "x86_64-apple-darwin"]

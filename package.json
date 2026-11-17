@@ -1,0 +1,228 @@
+{
+  "name": "@skelpo/markdown-editor",
+  "version": "0.1.0",
+  "description": "Native Markdown editor widget for Perry apps: UITextView/NSTextView with live Markdown styling, formatting commands, list continuation and an iOS keyboard toolbar.",
+  "license": "MIT",
+  "author": "Skelpo GmbH",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skelpo/markdown-editor.git"
+  },
+  "homepage": "https://github.com/skelpo/markdown-editor#readme",
+  "keywords": [
+    "perry",
+    "perry-ui",
+    "markdown",
+    "editor",
+    "ios",
+    "macos",
+    "native"
+  ],
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src/",
+    "native/src/",
+    "native/Cargo.toml",
+    "native/Cargo.lock",
+    "native/rust-toolchain.toml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cd native && cargo test"
+  },
+  "perry": {
+    "nativeLibrary": {
+      "abiVersion": "0.5",
+      "module": "@skelpo/markdown-editor",
+      "functions": [
+        {
+          "name": "js_mdedit_create",
+          "params": [
+            "f64"
+          ],
+          "returns": "i64"
+        },
+        {
+          "name": "js_mdedit_view",
+          "params": [
+            "i64"
+          ],
+          "returns": "i64"
+        },
+        {
+          "name": "js_mdedit_destroy",
+          "params": [
+            "i64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_set_text",
+          "params": [
+            "i64",
+            "string"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_get_text",
+          "params": [
+            "i64"
+          ],
+          "returns": "string"
+        },
+        {
+          "name": "js_mdedit_set_placeholder",
+          "params": [
+            "i64",
+            "string"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_on_change",
+          "params": [
+            "i64",
+            "jsvalue"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_on_action",
+          "params": [
+            "i64",
+            "jsvalue"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_command",
+          "params": [
+            "i64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_insert",
+          "params": [
+            "i64",
+            "string"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_selected_text",
+          "params": [
+            "i64"
+          ],
+          "returns": "string"
+        },
+        {
+          "name": "js_mdedit_set_selection",
+          "params": [
+            "i64",
+            "f64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_focus",
+          "params": [
+            "i64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_set_editable",
+          "params": [
+            "i64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_set_font_size",
+          "params": [
+            "i64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_set_accent",
+          "params": [
+            "i64",
+            "f64",
+            "f64",
+            "f64"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_set_toolbar",
+          "params": [
+            "i64",
+            "string"
+          ],
+          "returns": "void"
+        },
+        {
+          "name": "js_mdedit_word_count",
+          "params": [
+            "i64"
+          ],
+          "returns": "f64"
+        },
+        {
+          "name": "js_mdedit_set_preview",
+          "params": [
+            "i64",
+            "f64"
+          ],
+          "returns": "void"
+        }
+      ],
+      "targets": {
+        "ios": {
+          "crate": "native/",
+          "lib": "skelpo_markdown_editor",
+          "frameworks": [
+            "UIKit",
+            "Foundation",
+            "CoreGraphics"
+          ]
+        },
+        "macos": {
+          "crate": "native/",
+          "lib": "skelpo_markdown_editor",
+          "frameworks": [
+            "AppKit",
+            "Foundation",
+            "CoreGraphics"
+          ]
+        },
+        "android": {
+          "available": false,
+          "unavailableReason": "iOS and macOS only for now"
+        },
+        "linux": {
+          "available": false,
+          "unavailableReason": "iOS and macOS only for now"
+        },
+        "windows": {
+          "available": false,
+          "unavailableReason": "iOS and macOS only for now"
+        },
+        "web": {
+          "available": false,
+          "unavailableReason": "iOS and macOS only for now"
+        }
+      }
+    }
+  }
+}

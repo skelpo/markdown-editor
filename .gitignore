@@ -1,0 +1,6 @@
+native/target/
+node_modules/
+.DS_Store
+*.tgz
+example/node_modules/
+example/build/

@@ -1,0 +1,2 @@
+[patch."https://github.com/PerryTS/perry"]
+perry-ffi = { path = "../../perry/worktrees/ui-ios-fixes/crates/perry-ffi" }

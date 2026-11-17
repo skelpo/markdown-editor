@@ -1,0 +1,30 @@
+[package]
+name = "skelpo-markdown-editor"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Native Markdown editor view (UITextView / NSTextView) for Perry apps"
+repository = "https://github.com/skelpo/markdown-editor"
+
+# Standalone: never join a parent workspace when Perry builds it from
+# node_modules.
+[workspace]
+
+[lib]
+name = "skelpo_markdown_editor"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# perry-ffi isn't on crates.io; pin the Perry commit this was tested with.
+# Local Perry checkout: build with
+#   --config 'patch."https://github.com/PerryTS/perry".perry-ffi.path="<perry>/crates/perry-ffi"'
+perry-ffi = { git = "https://github.com/PerryTS/perry", branch = "main" }
+
+[target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-core-foundation = "0.3"
+
+[profile.release]
+opt-level = "s"
+lto = false

@@ -1,0 +1,6 @@
+{
+  "name": "skelpo-markdown-editor-example",
+  "private": true,
+  "dependencies": { "@skelpo/markdown-editor": "file:.." },
+  "perry": { "allow": { "nativeLibrary": ["@skelpo/markdown-editor"] } }
+}
