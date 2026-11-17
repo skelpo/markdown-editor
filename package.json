@@ -23,9 +23,7 @@
   "files": [
     "src/",
     "native/src/",
-    "native/Cargo.toml",
-    "native/Cargo.lock",
-    "native/rust-toolchain.toml",
+    "native/*.toml",
     "README.md",
     "LICENSE"
   ],
@@ -224,5 +222,8 @@
         }
       }
     }
+  },
+  "engines": {
+    "perry": ">=0.5.1663"
   }
 }

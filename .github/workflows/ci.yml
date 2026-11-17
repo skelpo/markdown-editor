@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      # rust-toolchain.toml pins Perry's nightly; rustup installs it on first use.
+      - name: Unit tests (Markdown scanner + formatting commands)
+        run: cargo test
+      - name: Build for iOS and macOS
+        run: |
+          cargo build --release --target aarch64-apple-ios
+          cargo build --release --target aarch64-apple-ios-sim
+          cargo build --release --target aarch64-apple-darwin

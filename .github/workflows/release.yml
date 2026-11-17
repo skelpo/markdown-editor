@@ -1,0 +1,46 @@
+name: release
+
+# Tag-driven publish: push `v<version>` (matching package.json) to publish
+# @skelpo/markdown-editor to npm with provenance via OIDC.
+#
+# Trusted Publisher configuration on npmjs.com (one-time):
+#   Publisher type:  GitHub Actions
+#   Organization:    skelpo
+#   Repository:      markdown-editor
+#   Workflow file:   release.yml
+#   Environment:     npm-publish
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write   # npm provenance / Trusted Publisher
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tests
+        working-directory: native
+        run: cargo test
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Tag must match package.json
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF#refs/tags/v}"
+          PKG=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::tag v$TAG doesn't match package.json $PKG"; exit 1
+          fi
+
+      - name: Publish
+        run: npm publish --provenance --access public

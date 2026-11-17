@@ -15,10 +15,11 @@ name = "skelpo_markdown_editor"
 crate-type = ["staticlib", "rlib"]
 
 [dependencies]
-# perry-ffi isn't on crates.io; pin the Perry commit this was tested with.
-# Local Perry checkout: build with
-#   --config 'patch."https://github.com/PerryTS/perry".perry-ffi.path="<perry>/crates/perry-ffi"'
-perry-ffi = { git = "https://github.com/PerryTS/perry", branch = "main" }
+# perry-ffi isn't on crates.io; pinned to the Perry commit this was tested
+# with (Perry 0.5.1663). To build against a local Perry checkout, add a
+# `[patch."https://github.com/PerryTS/perry"]` entry to your app's
+# .cargo/config.toml (see README).
+perry-ffi = { git = "https://github.com/PerryTS/perry", rev = "49d7cb53014f15b59f59675504c8cb54f5bafe93" }
 
 [target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
 objc2 = "0.6"
