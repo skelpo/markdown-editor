@@ -1,7 +1,8 @@
 //! @skelpo/markdown-editor — native half.
 //!
 //! `markdown` (highlighter) and `format` (editing commands) are plain Rust and
-//! unit-tested on the host. `apple` hosts them in UITextView / NSTextView.
+//! unit-tested on the host. `apple` hosts them in UITextView / NSTextView,
+//! `windows` in a Win32 EDIT control (plain text, no live styling).
 //! The `js_mdedit_*` exports below are the functions declared in
 //! package.json `perry.nativeLibrary.functions`.
 
@@ -11,9 +12,15 @@ pub mod markdown;
 #[cfg(all(not(test), any(target_os = "ios", target_os = "macos")))]
 mod apple;
 
-#[cfg(all(not(test), any(target_os = "ios", target_os = "macos")))]
+#[cfg(all(not(test), windows))]
+mod windows;
+
+#[cfg(all(not(test), any(target_os = "ios", target_os = "macos", windows)))]
 mod ffi {
+    #[cfg(any(target_os = "ios", target_os = "macos"))]
     use super::apple;
+    #[cfg(windows)]
+    use super::windows as apple;
     use super::format::{self, Command};
     use perry_ffi::{alloc_string, read_string, JsString, StringHeader};
 
@@ -39,10 +46,13 @@ mod ffi {
         apple::create(font_size)
     }
 
-    /// The native view to pass to `embedNSView` (UITextView / NSScrollView).
+    /// The native view to pass to `embedNSView` (UITextView / NSScrollView / HWND).
     #[no_mangle]
     pub extern "C" fn js_mdedit_view(id: i64) -> i64 {
-        apple::get(id).map_or(0, |e| objc2::rc::Retained::as_ptr(&e.root) as i64)
+        #[cfg(any(target_os = "ios", target_os = "macos"))]
+        return apple::get(id).map_or(0, |e| objc2::rc::Retained::as_ptr(&e.root) as i64);
+        #[cfg(windows)]
+        return apple::view(id);
     }
 
     #[no_mangle]

@@ -26,8 +26,15 @@ find, undo and redo.
 - **Reading mode.** `setPreview(ed, true)` hides the markers and makes the
   view read-only, so the text reads like the rendered article.
 
-Platforms: iOS 15+ and macOS 11+. The package declares Android, Linux,
-Windows and web as unavailable for now.
+Platforms: iOS 15+, macOS 11+ and Windows 10+. The package declares Android,
+Linux and web as unavailable for now.
+
+**Windows** uses the system's multiline edit control: the Markdown source is
+shown as plain text (no live styling, no reading mode beyond read-only). The
+formatting commands, smart Return, word count, `insertMarkdown`, selection
+and Ctrl+B / Ctrl+I / Ctrl+K work as on Apple platforms; the edit control has a
+single level of undo (Ctrl+Z toggles it). `accent` and `toolbar` are ignored.
+Light or dark colours follow the Windows app mode at creation.
 
 ## Install
 
