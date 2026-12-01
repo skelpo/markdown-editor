@@ -1,7 +1,7 @@
 # @skelpo/markdown-editor
 
 A native Markdown editor widget for [Perry](https://github.com/PerryTS/perry)
-apps (`perry/ui`), for writing articles and pages on iPhone, iPad and Mac.
+apps (`perry/ui`), for writing articles and pages on iPhone, iPad, Mac, Android and Windows.
 
 It is the platform's own text view — `UITextView` on iOS, `NSTextView` on
 macOS — with Markdown styled live as you type, so everything the system gives
@@ -26,8 +26,14 @@ find, undo and redo.
 - **Reading mode.** `setPreview(ed, true)` hides the markers and makes the
   view read-only, so the text reads like the rendered article.
 
-Platforms: iOS 15+, macOS 11+ and Windows 10+. The package declares Android,
+Platforms: iOS 15+, macOS 11+, Android and Windows 10+. The package declares
 Linux and web as unavailable for now.
+
+**Android** hosts the editor in an `EditText`-based Kotlin view
+(`android/MarkdownEditorView.kt`, compiled into the APK by Perry) with the same
+live styling, formatting commands, smart Return, reading mode and accent
+colour as on Apple platforms. The formatting toolbar sits under the text, and
+the view keeps its own undo/redo history.
 
 **Windows** uses the system's multiline edit control: the Markdown source is
 shown as plain text (no live styling, no reading mode beyond read-only). The

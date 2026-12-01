@@ -562,29 +562,6 @@ impl Editor {
 // Toolbar (iOS keyboard accessory)
 
 /// Toolbar item names → (command code, SF Symbol or text title).
-fn toolbar_item(name: &str) -> Option<(i64, &'static str, bool)> {
-    Some(match name {
-        "h1" => (11, "H1", false),
-        "h2" => (12, "H2", false),
-        "h3" => (13, "H3", false),
-        "bold" => (1, "bold", true),
-        "italic" => (2, "italic", true),
-        "strike" => (3, "strikethrough", true),
-        "code" => (4, "chevron.left.forwardslash.chevron.right", true),
-        "bullet" => (20, "list.bullet", true),
-        "numbered" => (21, "list.number", true),
-        "task" => (22, "checklist", true),
-        "quote" => (23, "text.quote", true),
-        "codeblock" => (30, "curlybraces", true),
-        "link" => (31, "link", true),
-        "rule" => (32, "minus", true),
-        "undo" => (90, "arrow.uturn.backward", true),
-        "redo" => (91, "arrow.uturn.forward", true),
-        _ => return None,
-    })
-}
-
-pub const DEFAULT_TOOLBAR: &str = "h2,h3,bold,italic,link,bullet,numbered,quote,code,strike,task,rule,undo,redo";
 
 /// `spec`: comma-separated item names; `action:<sf-symbol>:<code>` adds a
 /// button that calls onAction(code) instead (e.g. `action:photo:1`).
@@ -637,7 +614,7 @@ pub fn set_toolbar(ed: &Editor, spec: &str) {
                 let code: i64 = parts.next().and_then(|c| c.parse().ok()).unwrap_or(0);
                 let sym = parts.next().unwrap_or("star");
                 add(scroll, x, 1000 + code, sym, true);
-            } else if let Some((code, sym, symbol)) = toolbar_item(item) {
+            } else if let Some((code, sym, symbol)) = crate::toolbar::item(item) {
                 add(scroll, x, code, sym, symbol);
             } else {
                 continue;
@@ -913,7 +890,7 @@ pub fn create(size: f64) -> i64 {
         EDITORS.with(|e| e.borrow_mut().insert(id, ed.clone()));
         ed.set_accent(0.0, 0.48, 1.0);
         if IOS {
-            set_toolbar(&ed, DEFAULT_TOOLBAR);
+            set_toolbar(&ed, crate::toolbar::DEFAULT);
         }
     }
     id

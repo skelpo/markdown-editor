@@ -1,9 +1,9 @@
 [package]
 name = "skelpo-markdown-editor"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
-description = "Native Markdown editor view (UITextView / NSTextView / Win32 EDIT) for Perry apps"
+description = "Native Markdown editor view (UITextView / NSTextView / Android EditText / Win32 EDIT) for Perry apps"
 repository = "https://github.com/skelpo/markdown-editor"
 
 # Standalone: never join a parent workspace when Perry builds it from
@@ -37,6 +37,9 @@ windows-sys = { version = "0.59", features = [
   "Win32_UI_Shell",
   "Win32_UI_WindowsAndMessaging",
 ] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
 
 [profile.release]
 opt-level = "s"

@@ -1,7 +1,7 @@
 {
   "name": "@skelpo/markdown-editor",
-  "version": "0.1.0",
-  "description": "Native Markdown editor widget for Perry apps: UITextView/NSTextView with live Markdown styling (Windows: a Win32 edit control), formatting commands, list continuation and an iOS keyboard toolbar.",
+  "version": "0.2.0",
+  "description": "Native Markdown editor widget for Perry apps: UITextView/NSTextView/Android EditText with live Markdown styling (Windows: a Win32 edit control), formatting commands, list continuation and a keyboard toolbar.",
   "license": "MIT",
   "author": "Skelpo GmbH",
   "repository": {
@@ -16,6 +16,7 @@
     "editor",
     "ios",
     "macos",
+    "android",
     "windows",
     "native"
   ],
@@ -25,6 +26,7 @@
     "src/",
     "native/src/",
     "native/*.toml",
+    "android/",
     "README.md",
     "LICENSE"
   ],
@@ -206,12 +208,15 @@
           ]
         },
         "android": {
-          "available": false,
-          "unavailableReason": "iOS and macOS only for now"
+          "crate": "native/",
+          "lib": "skelpo_markdown_editor",
+          "kotlin_sources": [
+            "android/MarkdownEditorView.kt"
+          ]
         },
         "linux": {
           "available": false,
-          "unavailableReason": "iOS and macOS only for now"
+          "unavailableReason": "iOS, macOS, Android and Windows only for now"
         },
         "windows": {
           "crate": "native/",
@@ -220,7 +225,7 @@
         },
         "web": {
           "available": false,
-          "unavailableReason": "iOS and macOS only for now"
+          "unavailableReason": "iOS, macOS, Android and Windows only for now"
         }
       }
     }
